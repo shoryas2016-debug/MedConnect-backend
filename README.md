@@ -20,7 +20,8 @@ medconnect_java/
 │   └── medconnect/
 │       ├── Main.java                    # Console UI & menu orchestration
 │       ├── db/
-│       │   └── DatabaseManager.java     # JDBC connection, schema setup & SQL CRUD
+│       │   ├── DatabaseManager.java     # JDBC connection, schema setup & SQL CRUD
+│       │   └── DatabaseSeeder.java      # Standalone main class to seed sample data
 │       ├── manager/
 │       │   ├── AppointmentManager.java  # Scheduling, conflict checks & reports
 │       │   ├── DoctorManager.java       # Doctor lookup, sorting & recommendations
@@ -101,6 +102,14 @@ java -cp "out;lib\mysql-connector-j-26.10.0.jar" medconnect.Main
 ```bat
 javac -cp "lib\mysql-connector-j-26.10.0.jar" -d out src\medconnect\model\*.java src\medconnect\manager\*.java src\medconnect\db\*.java src\medconnect\Main.java
 java -cp "out;lib\mysql-connector-j-26.10.0.jar" medconnect.Main
+```
+
+### Seed Sample Data (Optional)
+
+Populate `patients`, `doctors`, and `appointments` with sample records (skips IDs/phones already in the database):
+
+```powershell
+java -cp "out;lib\mysql-connector-j-26.10.0.jar" medconnect.db.DatabaseSeeder
 ```
 
 ## Menu Options
